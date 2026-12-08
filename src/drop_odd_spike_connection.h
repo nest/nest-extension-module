@@ -46,7 +46,7 @@ namespace mynest
   SeeAlso: synapsedict
 */
 template < typename targetidentifierT >
-class DropOddSpikeConnection : public nest::Connection< targetidentifierT >
+class DropOddSpikeConnection : public nest::Connection< targetidentifierT, nest::TotalDelay >
 {
 private:
   double weight_{ 1.0 }; //!< Synaptic weight
@@ -56,7 +56,7 @@ public:
   using CommonPropertiesType = nest::CommonSynapseProperties;
 
   //! Shortcut for base class
-  using ConnectionBase = nest::Connection< targetidentifierT >;
+  using ConnectionBase = nest::Connection< targetidentifierT, nest::TotalDelay >;
 
   static constexpr nest::ConnectionModelProperties properties = nest::ConnectionModelProperties::HAS_DELAY
     | nest::ConnectionModelProperties::IS_PRIMARY | nest::ConnectionModelProperties::SUPPORTS_HPC
@@ -122,10 +122,10 @@ public:
    * @param receptor_type  Receptor type for connection
    */
   void
-  check_connection( nest::Node& s, nest::Node& t, size_t receptor_type, const CommonPropertiesType& )
+  check_connection( nest::Node& s, nest::Node& t, size_t receptor_type, const nest::synindex syn_id, const CommonPropertiesType& )
   {
     ConnTestDummyNode dummy_target;
-    ConnectionBase::check_connection_( dummy_target, s, t, receptor_type );
+    ConnectionBase::check_connection_( dummy_target, s, t, syn_id, receptor_type );
   }
 
   /**
